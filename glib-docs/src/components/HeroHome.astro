@@ -1,0 +1,110 @@
+---
+import DefaultHero from "@astrojs/starlight/components/Hero.astro";
+
+const { starlightRoute } = Astro.locals;
+const isHome = starlightRoute.id === "" || starlightRoute.id === "index";
+const { data } = starlightRoute.entry;
+const hero = data.hero || {};
+const actions = hero.actions || [];
+---
+
+{
+	isHome ? (
+		<section class="glib-home-hero not-content" aria-labelledby="_top">
+			<div class="glib-home-hero__copy">
+				<h1 id="_top">{hero.title || data.title}</h1>
+				{hero.tagline && <p>{hero.tagline}</p>}
+				{actions.length > 0 && (
+					<div class="glib-home-hero__actions">
+						{actions.map((action, index) => (
+							<a
+								href={action.link}
+								class:list={{
+									"glib-home-hero__button": true,
+									"glib-home-hero__button--secondary": index > 0,
+								}}
+							>
+								{action.text}
+							</a>
+						))}
+					</div>
+				)}
+			</div>
+			<figure class="glib-home-hero__frame">
+				<img src="/ui-screenshot.png" alt="glib terminal UI" loading="eager" decoding="async" />
+			</figure>
+		</section>
+	) : (
+		<DefaultHero />
+	)
+}
+
+<style>
+	.glib-home-hero {
+		display: grid;
+		gap: 1.5rem;
+		padding-block: clamp(1rem, 3vw, 2rem);
+	}
+
+	.glib-home-hero__copy h1 {
+		font-size: clamp(var(--sl-text-3xl), 4vw, var(--sl-text-6xl));
+		line-height: var(--sl-line-height-headings);
+		margin: 0;
+	}
+
+	.glib-home-hero__copy p {
+		margin: 0.85rem 0 0;
+		max-width: 52ch;
+		font-size: clamp(var(--sl-text-base), 1.7vw, var(--sl-text-xl));
+		color: var(--sl-color-gray-2);
+	}
+
+	.glib-home-hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem;
+		margin-top: 1.15rem;
+	}
+
+	.glib-home-hero__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.65rem 1.05rem;
+		border-radius: 999px;
+		text-decoration: none;
+		font-weight: 600;
+		background: var(--sl-color-accent);
+		color: #170a11;
+		border: 1px solid color-mix(in srgb, var(--sl-color-accent) 75%, #fff 25%);
+	}
+
+	.glib-home-hero__button--secondary {
+		background: color-mix(in srgb, var(--sl-color-accent-low) 65%, #10111a 35%);
+		color: var(--sl-color-accent-high);
+		border-color: color-mix(in srgb, var(--sl-color-accent) 75%, #10111a 25%);
+	}
+
+	.glib-home-hero__frame {
+		margin: 0;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.85rem;
+		overflow: hidden;
+		background: linear-gradient(180deg, #17111a 0%, #0f1017 100%);
+		box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+	}
+
+	.glib-home-hero__frame img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	@media (min-width: 60rem) {
+		.glib-home-hero {
+			grid-template-columns: 3fr 5fr;
+			align-items: start;
+			gap: 1.75rem;
+		}
+	}
+</style>

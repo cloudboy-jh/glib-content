@@ -1,0 +1,33 @@
+---
+title: Review in context.
+description: Repo-first docs for glib modes, architecture, and workflows.
+template: splash
+hero:
+  tagline: glib keeps repos, diffs, git, and PI in one terminal workflow.
+  actions:
+    - text: Start Here
+      link: /start/what-is-glib/
+      icon: right-arrow
+    - text: Quickstart
+      link: /start/quickstart/
+      icon: right-arrow
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+## Start here
+
+<CardGrid>
+	<Card title="Start Here" icon="open-book">
+		Read [What is glib?](/start/what-is-glib/), then move through install and quickstart.
+	</Card>
+	<Card title="Modes">
+		Learn the core flows: [Projects](/modes/projects/), [Diff](/modes/diff/), [Git](/modes/git/), and [PI](/modes/pi/).
+	</Card>
+	<Card title="Guides" icon="pencil">
+		Use focused workflows for auth, keybinds, slash commands, themes, and workspace behavior.
+	</Card>
+	<Card title="Architecture" icon="setting">
+		Dig into package boundaries, PI RPC transport, and bento-diffs integration.
+	</Card>
+</CardGrid>
